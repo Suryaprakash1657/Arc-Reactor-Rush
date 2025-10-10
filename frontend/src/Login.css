@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;700&display=swap');
+
+/* MODIFIED: 
+   The login-container is now transparent so the body's full-screen 
+   background image can be fully seen.
+*/
+.login-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  
+  /* IMPORTANT: Background properties for the image are removed from here */
+  background-color: transparent; /* Ensures it's fully transparent */
+}
+
+/* The login-background now serves as a dark, semi-transparent overlay
+   on top of the full-screen image for better text contrast.
+*/
+.login-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  /* Use a dark, slightly transparent overlay for contrast over the image */
+  background: rgba(0, 0, 0, 0.6); /* 60% black overlay */
+  opacity: 1; /* Ensure the overlay is fully visible */
+}
+
+/* Kept the scan effect but modified opacity for better visibility over the static image. */
+.login-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(237, 29, 36, 0.05) 2px, 
+      rgba(237, 29, 36, 0.05) 4px
+    );
+  animation: scan 8s linear infinite;
+  opacity: 0.5; /* Subtle opacity for the scan lines */
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(50px);
+  }
+}
+
+.login-box {
+  position: relative;
+  z-index: 1;
+  background: rgba(20, 20, 20, 0.95);
+  padding: 3rem;
+  border-radius: 8px;
+  border: 2px solid #ed1d24;
+  box-shadow:
+    0 0 30px rgba(237, 29, 36, 0.3),
+    0 0 60px rgba(237, 29, 36, 0.2),
+    inset 0 0 20px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 440px;
+  backdrop-filter: blur(10px);
+}
+
+.marvel-logo {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.marvel-logo h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  color: #ed1d24;
+  margin: 0;
+  letter-spacing: 8px;
+  text-shadow:
+    0 0 10px rgba(237, 29, 36, 0.8),
+    0 0 20px rgba(237, 29, 36, 0.6),
+    0 0 30px rgba(237, 29, 36, 0.4);
+  font-weight: bold;
+}
+
+.logo-underline {
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    #ed1d24 20%,
+    #ed1d24 80%,
+    transparent 100%);
+  margin-top: 0.5rem;
+  box-shadow: 0 0 10px rgba(237, 29, 36, 0.6);
+}
+
+.login-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: #fff;
+  text-align: center;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.login-subtitle {
+  font-family: 'Roboto', sans-serif;
+  color: #999;
+  text-align: center;
+  margin: 0 0 2rem 0;
+  font-size: 0.9rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-family: 'Roboto', sans-serif;
+  color: #ed1d24;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-group input {
+  font-family: 'Roboto', sans-serif;
+  padding: 0.9rem;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #444;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #ed1d24;
+  box-shadow: 0 0 15px rgba(237, 29, 36, 0.3);
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.form-group input::placeholder {
+  color: #666;
+}
+
+.form-group input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error-message {
+  font-family: 'Roboto', sans-serif;
+  background: rgba(237, 29, 36, 0.2);
+  border: 1px solid #ed1d24;
+  color: #ff4444;
+  padding: 0.75rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.login-button {
+  font-family: 'Bebas Neue', sans-serif;
+  background: linear-gradient(135deg, #ed1d24 0%, #c4161c 100%);
+  color: #fff;
+  padding: 1rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.3rem;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  box-shadow:
+    0 4px 15px rgba(237, 29, 36, 0.4),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.login-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff2730 0%, #ed1d24 100%);
+  box-shadow:
+    0 6px 20px rgba(237, 29, 36, 0.6),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.login-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow:
+    0 2px 10px rgba(237, 29, 36, 0.4),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.login-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.loading-text {
+  display: inline-block;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.login-footer {
+  margin-top: 2rem;
+  text-align: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid #333;
+}
+
+.login-footer p {
+  font-family: 'Roboto', sans-serif;
+  color: #666;
+  font-size: 0.8rem;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  .login-box {
+    padding: 2rem;
+    margin: 1rem;
+  }
+
+  .marvel-logo h1 {
+    font-size: 2.5rem;
+    letter-spacing: 6px;
+  }
+
+  .login-title {
+    font-size: 1.5rem;
+  }
+}
