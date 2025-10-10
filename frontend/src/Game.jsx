@@ -25,7 +25,7 @@ const PATH_BOTTOM_LASER = "/bottomlaser.png";
 const PATH_BACKGROUND = "/newyork.png";
 
 // Backend API URL
-const API_BASE_URL = "http://localhost:5000/api";
+import API_BASE_URL from "./apiConfig";
 
 const Game = () => {
   const canvasRef = useRef(null);

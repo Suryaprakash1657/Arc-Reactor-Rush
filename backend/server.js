@@ -7,9 +7,14 @@ import gameRoutes from "./routes/gameRoutes.js";
 
 dotenv.config();
 
+
 const app = express();
 app.use(express.json());
-app.use(cors()); // ✅ enable frontend to connect
+// Allow only deployed frontend for CORS
+app.use(cors({
+  origin: "https://arc-reactor-rush.netlify.app",
+  credentials: true
+}));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/game", gameRoutes);
