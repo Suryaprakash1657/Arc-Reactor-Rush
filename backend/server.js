@@ -12,7 +12,7 @@ const app = express();
 app.use(express.json());
 // Allow only deployed frontend for CORS
 app.use(cors({
-  origin: "https://arc-reactor-rush.netlify.app",
+  origin: "https://mlsc-innovergence-games.netlify.app",
   credentials: true
 }));
 
